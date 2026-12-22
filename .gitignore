@@ -1,0 +1,12 @@
+bin/
+build/
+dist/
+node_modules/
+__pycache__/
+*.obj
+*.res
+*.pdb
+*.user
+.vs/
+Thumbs.db
+Desktop.ini

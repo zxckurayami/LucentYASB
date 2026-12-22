@@ -1,0 +1,288 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/amnweb/yasb/v2.0.9/schema.json
+# Liquid Glass · синхронизация с Windhawk | YASB 2.0.9
+watch_stylesheet: false
+watch_config: false
+debug: false
+update_check: false
+show_systray: true
+
+bars:
+  shortcuts:
+    screens: [primary]
+    class_name: yasb-bar
+    style: bar
+    context_menu: false
+    alignment: {position: top, align: left}
+    dimensions: &size {width: auto, height: 50}
+    padding: {top: 8, left: 14}
+    animation: &still {enabled: false}
+    blur_effect: &glass
+      enabled: false  # Скруглённое размытие через DesktopGlass и Windows Composition
+      dark_mode: true
+      round_corners: false
+      border_color: "None"
+    window_flags: &desktop
+      always_on_top: false
+      windows_app_bar: false
+      hide_on_fullscreen: false
+      hide_on_maximized: false
+      auto_hide: false
+    widgets:
+      center: [search, folders, clipboard, color]
+  today:
+    screens: [primary]
+    class_name: "yasb-bar glass-center"
+    style: bar
+    context_menu: false
+    alignment: {position: top, align: center}
+    dimensions: *size
+    padding: {top: 8, right: 330}
+    animation: *still
+    blur_effect: *glass
+    window_flags: *desktop
+    widgets:
+      center: [clock, player]
+  monitor:
+    screens: [primary]
+    class_name: "yasb-bar glass-monitor"
+    style: bar
+    context_menu: false
+    alignment: {position: top, align: right}
+    dimensions: *size
+    padding: {top: 8, right: 310}
+    animation: *still
+    blur_effect: *glass
+    window_flags: *desktop
+    widgets:
+      center: [cpu, gpu, memory, traffic]
+  sound:
+    screens: [primary]
+    class_name: "yasb-bar glass-controls"
+    style: bar
+    context_menu: false
+    alignment: {position: top, align: right}
+    dimensions: *size
+    padding: {top: 8, right: 14}
+    animation: *still
+    blur_effect: *glass
+    window_flags: *desktop
+    widgets:
+      center: [microphone, volume, notifications, settings]
+
+widgets:
+  # Запускает один обработчик событий вместе с панелью. Отдельный автозапуск не нужен.
+  search:
+    type: yasb.custom.CustomWidget
+    options:
+      class_name: desktop-search
+      label: "<span>\uE721</span>Поиск"
+      label_placeholder: Поиск
+      tooltip: true
+      tooltip_label: "Поиск Windows  ·  Win + S"
+      exec_options:
+        run_cmd: '"%USERPROFILE%\.config\yasb\LiquidGlass\YasbDesktopGlass.exe" --launch'
+        run_once: true
+        return_format: string
+      callbacks:
+        on_left: exec search
+        on_right: exec start_menu
+  folders:
+    type: yasb.applications.ApplicationsWidget
+    options:
+      label: ""
+      tooltip: true
+      app_list:
+        - {icon: "\uE838", name: Проводник, launch: explorer.exe}
+        - {icon: "\uE896", name: Загрузки, launch: "explorer.exe shell:Downloads"}
+        - {icon: "\uE8C6", name: Снимок экрана, launch: "explorer.exe ms-screenclip:"}
+  # Оба окна используют один список провайдеров. Размеры согласованы с DesktopGlass.
+  clipboard:
+    type: yasb.quick_launch.QuickLaunchWidget
+    options: &tools
+      label: "<span>\uF0E3</span>"
+      remember_last_query: false
+      search_placeholder: "История буфера обмена"
+      home_page: true
+      icon_size: 26
+      max_results: 25
+      providers:
+        apps: {enabled: false}
+        snippets: {enabled: false}
+        clipboard_history: {enabled: true, prefix: Буфер, max_items: 25, show_preview: false}
+        color: {enabled: true, prefix: Цвет}
+      popup: &tool_popup
+        width: 674
+        height: 424
+        blur: false
+        round_corners: false
+        border_color: "None"
+      callbacks:
+        on_left: toggle_quick_launch
+        on_middle: do_nothing
+        on_right: do_nothing
+  color:
+    type: yasb.quick_launch.QuickLaunchWidget
+    options:
+      <<: *tools
+      label: "<span>\uEF3C</span>"
+      search_placeholder: "Пипетка или цвет в формате HEX, RGB, HSL"
+      popup: {<<: *tool_popup, width: 644}
+  clock:
+    type: yasb.clock.ClockWidget
+    options:
+      label: "<span>\uE787</span>{%A, %#d %b}<span class='dot'>•</span>{%H:%M}<span class='chevron'>\uE70D</span>"
+      label_alt: "<span>\uE787</span>{%d.%m.%Y}<span class='dot'>•</span>{%H:%M}<span class='chevron'>\uE70D</span>"
+      locale: ru-RU
+      tooltip: false
+      update_interval: 1000
+      calendar:
+        alignment: center
+        direction: down
+        offset_top: 8
+        blur: false
+        round_corners: false
+        border_color: "None"
+        extended: false
+        show_years: true
+        show_week_numbers: false
+        show_holidays: false
+      callbacks:
+        on_left: toggle_calendar
+        on_right: toggle_label
+        on_middle: do_nothing
+  player:
+    type: yasb.media_lite.MediaWidget
+    options:
+      show_thumbnail: true
+      show_title: true
+      show_artist: false
+      image_size: 26
+      thumbnail_corner_radius: 7
+      max_label_size: 15
+      scrolling_label: false
+      tooltip: false
+      media_menu:
+        blur: false
+        alignment: center
+        offset_top: 8
+        border_color: "None"
+        image_size: 164
+        thumbnail_corner_radius: 12
+        artwork_background: false
+      callbacks:
+        on_left: toggle_media_menu
+        on_right: toggle_play_pause
+        on_middle: open_media_source
+  cpu:
+    type: yasb.cpu.CpuWidget
+    options:
+      label: "<span>\uEEA1</span>CPU\n{info[percent][total]}%"
+      update_interval: 2000
+      hide_decimal: true
+      menu: &monitor_menu
+        enabled: true
+        blur: false
+        round_corners: false
+        border_color: "None"
+        offset_top: 8
+        alignment: center
+      callbacks: &monitor_actions
+        on_left: toggle_menu
+        on_right: exec taskmgr.exe
+        on_middle: do_nothing
+  gpu:
+    type: yasb.gpu.GpuWidget
+    options:
+      label: "<span>\uF211</span>GPU\n{info[utilization]}%"
+      gpu_index: 0
+      update_interval: 2000
+      hide_decimal: true
+      menu: *monitor_menu
+      callbacks: *monitor_actions
+  memory:
+    type: yasb.memory.MemoryWidget
+    options:
+      label: "<span>\uEEA0</span>RAM\n{virtual_mem_percent}%"
+      update_interval: 4000
+      hide_decimal: true
+      menu: *monitor_menu
+      callbacks: *monitor_actions
+  traffic:
+    type: yasb.traffic.TrafficWidget
+    options:
+      label: "<span>\uF120</span><span class='arrow'>↓</span>{download_speed}<span class='arrow'>↑</span>{upload_speed}"
+      label_alt: "<span>\uF120</span><span class='arrow'>↓</span>{today_downloaded}<span class='arrow'>↑</span>{today_uploaded}"
+      interface: auto
+      speed_unit: bytes
+      update_interval: 2000
+      hide_if_offline: false
+      speed_threshold: {min_upload: 0, min_download: 0}
+      menu:
+        blur: false
+        round_corners: false
+        border_color: "None"
+        alignment: center
+        offset_top: 8
+        show_interface_name: false
+        show_internet_info: false
+      callbacks:
+        on_left: toggle_menu
+        on_right: toggle_label
+        on_middle: do_nothing
+  microphone:
+    type: yasb.microphone.MicrophoneWidget
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "<span>{icon}</span>{level}"
+      mute_text: Выкл.
+      tooltip: false
+      icons: {normal: "\uE720", muted: "\uEC54"}
+      mic_menu: &menu
+        blur: false
+        alignment: right
+        direction: down
+        round_corners: false
+        border_color: "None"
+        offset_top: 8
+      callbacks:
+        on_left: toggle_mic_menu
+        on_right: toggle_mute
+        on_middle: toggle_label
+  volume:
+    type: yasb.volume.VolumeWidget
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "<span>{icon}</span>{level}"
+      mute_text: Выкл.
+      scroll_step: 2
+      slider_beep: false
+      tooltip: false
+      icons:
+        muted: "\uE74F"
+        "0": "\uE992"
+        "33": "\uE993"
+        "66": "\uE994"
+        "100": "\uE995"
+      audio_menu: *menu
+      callbacks:
+        on_left: toggle_volume_menu
+        on_right: toggle_mute
+        on_middle: toggle_label
+  notifications:
+    type: yasb.notifications.NotificationsWidget
+    options:
+      label: "<span>{icon}</span>"
+      label_alt: "<span>{icon}</span>{count}"
+      hide_empty: false
+      tooltip: false
+      icons: {default: "\uEA8F", new: "\uEA8F"}
+      callbacks:
+        on_left: toggle_notification
+        on_right: toggle_label
+  settings:
+    type: yasb.applications.ApplicationsWidget
+    options:
+      label: ""
+      tooltip: true
+      app_list:
+        - {icon: "\uE713", name: "Быстрые настройки  ·  Win + A", launch: quick_settings}

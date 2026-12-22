@@ -1,0 +1,449 @@
+/* LucentYASB · frosted glass inspired by Windhawk */
+:root {
+    --type: "Segoe UI Variable", "Segoe UI";
+    --symbols: "Segoe Fluent Icons", "Segoe MDL2 Assets";
+    --ink: #ffffff;
+    --secondary: #f6f6f7;
+    --ice: #ffffff;
+    --hover: rgba(255, 255, 255, 0.18);
+    --line: rgba(255, 255, 255, 0.32);
+    --panel: rgba(9, 9, 9, 0.012);
+}
+* {
+    font-family: var(--type);
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--ink);
+}
+/* Windows Composition draws the outline and tint. A faint fill keeps gaps clickable. */
+.yasb-bar {
+    background-color: var(--panel);
+    border: 1px solid transparent;
+    border-radius: 25px;
+    padding: 0 11px;
+}
+.widget {
+    padding: 0 10px;
+    margin: 4px 0;
+    border-radius: 20px;
+    cursor: pointer;
+}
+.desktop-search:hover, .clock-widget:hover, .media-lite-widget:hover,
+.microphone-widget:hover, .volume-widget:hover, .notification-widget:hover,
+.apps-widget .label:hover, .quick-launch-widget:hover, .cpu-widget:hover,
+.gpu-widget:hover, .memory-widget:hover, .traffic-widget:hover {
+    background-color: var(--hover);
+}
+.widget .label, .media-lite-widget .title {
+    font-weight: 600;
+    padding-bottom: 2px;
+}
+.widget .icon, .widget .label, .media-lite-widget .title, .calendar .day-label,
+.calendar .year-label, .calendar .month-label, .calendar .date-label,
+.media-lite-menu .title, .media-lite-menu .artist, .media-lite-menu .btn,
+.media-lite-menu .playback-time, .calendar .calendar-table,
+.audio-menu .device, .microphone-menu .device, .tooltip {
+    text-shadow: 0px 1px 3px rgba(12, 9, 12, 0.76);
+}
+.widget .icon, .apps-widget .label, .media-lite-menu .btn,
+.media-lite-menu .volume-button {
+    font-family: var(--symbols);
+    font-weight: 400;
+    font-size: 20px;
+    padding: 0;
+}
+.desktop-search .icon, .apps-widget .label, .quick-launch-widget .icon,
+.clock-widget .icon { font-size: 22px; }
+.apps-widget { padding: 0 6px; }
+.apps-widget .label {
+    min-width: 53px;
+    max-height: 40px;
+    border-radius: 20px;
+    qproperty-alignment: AlignCenter;
+}
+.desktop-search .icon, .clock-widget .icon { margin-right: 10px; }
+.desktop-search .label, .clock-widget .label { font-size: 16px; }
+.desktop-search { padding: 0 4px 0 14px; }
+.desktop-search .widget-container { padding-right: 18px; }
+.desktop-search .widget-container, .glass-controls .microphone-widget .widget-container,
+.glass-controls .volume-widget .widget-container, .glass-controls .notification-widget .widget-container {
+    background-color: transparent;
+    border: 0px solid transparent;
+    border-right: 1px solid rgba(255,255,255,0.64);
+    margin: 6px 0;
+}
+.quick-launch-widget { padding: 0 16px; }
+.yasb-bar .apps-widget .widget-container {
+    background-color: transparent;
+    border: 0px solid transparent;
+    border-right: 1px solid rgba(255,255,255,0.64);
+    padding-right: 6px;
+    margin: 7px 0;
+}
+.glass-controls .apps-widget .widget-container { border: none; padding: 0; }
+.glass-controls .widget { padding: 0 0 0 14px; }
+.glass-controls .widget-container { padding: 0 22px 0 8px; }
+.glass-controls .apps-widget { padding-left: 3px; }
+.glass-controls .icon, .glass-controls .apps-widget .label { font-size: 23px; }
+.clock-widget { padding: 0 16px; }
+.clock-widget .chevron {
+    font-family: var(--symbols);
+    font-size: 12px;
+    padding-left: 13px;
+}
+.clock-widget .dot {
+    font-family: var(--type);
+    color: rgba(255, 255, 255, 0.65);
+    padding: 0 10px 2px;
+    font-size: 10px;
+}
+.microphone-widget .label, .notification-widget .label, .volume-widget .label {
+    margin-left: 6px;
+}
+.notification-widget .new-notification { color: #c5ebff; }
+.media-lite-widget { padding: 0 10px 0 4px; }
+.media-lite-widget .text { padding-left: 8px; }
+.media-lite-widget .title { font-size: 12px; }
+
+/* Fixed label widths keep controls steady when readings change. */
+.cpu-widget, .gpu-widget, .memory-widget { padding: 0 12px; }
+.cpu-widget .icon, .gpu-widget .icon, .memory-widget .icon {
+    font-size: 24px;
+    padding-right: 8px;
+}
+.cpu-widget .label, .gpu-widget .label, .memory-widget .label {
+    font-size: 12px;
+    font-weight: 600;
+    min-width: 35px;
+    max-width: 35px;
+    padding: 0 0 1px;
+    qproperty-alignment: AlignVCenter;
+}
+.traffic-widget { padding: 0 5px 0 3px; }
+.traffic-widget .widget-container {
+    margin: 7px 0;
+    background-color: transparent;
+    border: 0px solid transparent;
+    border-left: 1px solid rgba(255,255,255,0.64);
+    padding-left: 16px;
+}
+.traffic-widget .icon { font-size: 23px; margin-right: 6px; }
+.traffic-widget .arrow {
+    font-family: "Segoe UI";
+    font-size: 15px;
+    padding: 0 4px;
+    font-weight: 600;
+}
+.traffic-widget .label {
+    font-size: 13px;
+    min-width: 75px;
+    max-width: 75px;
+    qproperty-alignment: AlignVCenter;
+}
+
+/* Popups */
+.tooltip {
+    background-color: var(--panel);
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.clock-popup.calendar, .audio-menu, .microphone-menu, .media-lite-menu {
+    background-color: var(--panel);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: 12px;
+}
+.clock-popup.calendar { min-width: 436px; }
+.calendar .day-label, .calendar .month-label, .calendar .year-label, .calendar .date-label {
+    min-width: 144px;
+    max-width: 144px;
+    font-size: 15px;
+}
+.calendar .day-label { margin-top: 12px; font-weight: 600; }
+.calendar .month-label, .calendar .year-label { color: var(--secondary); }
+.calendar .date-label {
+    font-size: 64px;
+    color: var(--ice);
+    font-weight: 600;
+}
+.calendar .calendar-table, .calendar .calendar-table::item {
+    background-color: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    padding: 0;
+    margin: 0;
+    outline: none;
+}
+.calendar .calendar-table::item:selected {
+    background-color: rgba(255, 255, 255, 0.88);
+    color: #333235;
+    font-weight: 600;
+    border-radius: 10px;
+}
+.microphone-menu, .audio-menu { min-width: 296px; }
+.microphone-menu .microphone-container, .audio-menu .audio-container {
+    margin: 8px 8px 0;
+}
+.microphone-menu .system-volume-container, .audio-menu .system-volume-container {
+    margin: 4px 12px 10px;
+}
+.microphone-menu .device, .audio-menu .device {
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 16px;
+    font-weight: 600;
+    padding: 8px 10px;
+    margin: 2px 0;
+}
+.microphone-menu .device.selected, .audio-menu .device.selected {
+    background-color: rgba(40, 38, 42, 0.22);
+    color: var(--ice);
+    font-weight: 600;
+}
+.microphone-menu .device:hover, .audio-menu .device:hover { background-color: var(--line); }
+.microphone-menu .device:focus, .audio-menu .device:focus { border-color: var(--ice); }
+QSlider::groove:horizontal {
+    background-color: var(--line);
+    height: 4px;
+    border-radius: 2px;
+}
+QSlider::sub-page:horizontal { background-color: var(--ice); border-radius: 2px; }
+QSlider::handle:horizontal {
+    background-color: var(--ink);
+    width: 14px;
+    margin: -5px 0;
+    border-radius: 7px;
+}
+QSlider::handle:horizontal:hover { background-color: var(--ice); }
+.media-lite-menu { min-width: 280px; }
+.media-lite-menu .header { margin: 16px 20px 0 12px; }
+.media-lite-menu .controls { margin: 0 20px 16px; }
+.media-lite-menu .title { font-size: 15px; font-weight: 600; padding-top: 12px; }
+.media-lite-menu .artist { font-size: 13px; color: var(--secondary); }
+.media-lite-menu .playback-time { font-size: 12px; color: var(--secondary); }
+.media-lite-menu .media-timeline-container { margin: 12px 0 8px; }
+.media-lite-menu .btn, .media-lite-menu .volume-button {
+    min-width: 36px;
+    min-height: 36px;
+    border-radius: 18px;
+    cursor: pointer;
+}
+.media-lite-menu .btn.play { background-color: var(--hover); }
+.media-lite-menu .btn:hover, .media-lite-menu .volume-button:hover { background-color: var(--line); }
+.media-lite-menu .btn.active { color: var(--ice); }
+.media-lite-menu .btn.disabled { color: rgba(255, 255, 255, 0.32); }
+.volume-slider-popup { background-color: var(--panel); border-radius: 16px; padding: 8px; }
+
+/* System metrics and network traffic */
+.cpu-popup, .gpu-popup, .memory-popup, .traffic-menu {
+    background-color: var(--panel);
+    border: 1px solid transparent;
+    border-radius: 24px;
+    padding: 0;
+    min-width: 366px;
+}
+.gpu-popup { min-width: 398px; }
+.traffic-menu { min-width: 334px; }
+.cpu-popup QLabel, .gpu-popup QLabel, .memory-popup QLabel, .traffic-menu QLabel {
+    text-shadow: 0px 1px 3px rgba(12, 9, 12, 0.76);
+}
+.cpu-popup .header, .gpu-popup .header, .memory-popup .header {
+    padding: 13px 18px 6px 20px;
+}
+.cpu-popup .stats, .gpu-popup .stats, .memory-popup .stats { padding: 0px 20px 18px; }
+.cpu-popup .header .text, .gpu-popup .header .text, .memory-popup .header .text,
+.traffic-menu .header .title {
+    font-size: 16px;
+    font-weight: 600;
+}
+.cpu-popup .header .text { qproperty-text: "Processor"; }
+.gpu-popup .header .text { qproperty-text: "Graphics card"; }
+.memory-popup .header .text { qproperty-text: "Memory"; }
+.traffic-menu .header .title { qproperty-text: "Network traffic"; }
+.cpu-popup .pin-btn, .gpu-popup .pin-btn, .memory-popup .pin-btn,
+.traffic-menu .reset-button {
+    background-color: rgba(30, 29, 32, 0.16);
+    border: 1px solid transparent;
+    border-radius: 15px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    font-family: var(--symbols);
+    font-size: 15px;
+}
+.cpu-popup .pin-btn:hover, .gpu-popup .pin-btn:hover, .memory-popup .pin-btn:hover,
+.traffic-menu .reset-button:hover { background-color: var(--hover); }
+.cpu-popup .pin-btn:focus, .gpu-popup .pin-btn:focus, .memory-popup .pin-btn:focus,
+.traffic-menu .reset-button:focus { border-color: var(--ice); }
+.cpu-popup .pin-btn.pinned, .gpu-popup .pin-btn.pinned, .memory-popup .pin-btn.pinned {
+    color: #302e31;
+    background-color: rgba(255, 255, 255, 0.90);
+}
+.cpu-popup .graph-title, .gpu-popup .graph-title, .memory-popup .graph-title {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 20px 5px;
+}
+.cpu-popup .graph-title, .gpu-popup .graph-title.first, .memory-popup .graph-title {
+    qproperty-text: "Usage";
+}
+.gpu-popup .graph-title { qproperty-text: "Temperature"; }
+.cpu-popup .graph-container, .gpu-popup .graph-container, .memory-popup .graph-container {
+    background-color: rgba(18, 20, 28, 0.13);
+    border-radius: 12px;
+    padding: 8px;
+    margin: 0px 18px 6px;
+}
+.cpu-popup .cpu-graph, .gpu-popup .gpu-graph, .gpu-popup .gpu-temp-graph,
+.memory-popup .memory-graph {
+    color: var(--ice);
+    min-height: 60px;
+}
+.gpu-popup .gpu-graph, .gpu-popup .gpu-temp-graph { min-height: 46px; }
+.cpu-popup .cpu-graph-grid, .gpu-popup .gpu-graph-grid, .gpu-popup .gpu-temp-graph-grid,
+.memory-popup .memory-graph-grid { color: rgba(255, 255, 255, 0.13); }
+.cpu-popup .stat-item, .gpu-popup .stat-item, .memory-popup .stat-item { padding-top: 8px; }
+.cpu-popup .stat-label, .gpu-popup .stat-label, .memory-popup .stat-label {
+    color: var(--secondary);
+    font-size: 12px;
+    padding-bottom: 1px;
+}
+.cpu-popup .stat-value, .gpu-popup .stat-value, .memory-popup .stat-value {
+    font-size: 17px;
+    font-weight: 600;
+}
+.cpu-popup .stat-label[text="Usage"], .gpu-popup .stat-label[text="Usage"],
+.memory-popup .stat-label[text="Utilization"] { qproperty-text: "Usage"; }
+.cpu-popup .stat-label[text="Frequency"] { qproperty-text: "Frequency"; }
+.cpu-popup .stat-label[text="Max frequency"] { qproperty-text: "Max frequency"; }
+.cpu-popup .stat-label[text="Cores (P / L)"] { qproperty-text: "Cores / threads"; }
+.gpu-popup .stat-label[text="Memory"] { qproperty-text: "Video memory"; }
+.gpu-popup .stat-label[text="Temperature"] { qproperty-text: "Temperature"; }
+.gpu-popup .stat-label[text="Power draw"] { qproperty-text: "Power draw"; }
+.gpu-popup .stat-label[text="Fan speed"] { qproperty-text: "Fan speed"; }
+.gpu-popup .stat-label[text="Shared memory"] { qproperty-text: "Shared memory"; }
+.memory-popup .stat-label[text="In use"] { qproperty-text: "In use"; }
+.memory-popup .stat-label[text="All memory"] { qproperty-text: "Total"; }
+.memory-popup .stat-label[text="Cached"] { qproperty-text: "Cached"; }
+.memory-popup .stat-label[text="Available"] { qproperty-text: "Available"; }
+.memory-popup .stat-label[text="Swap used"] { qproperty-text: "Swap used"; }
+
+.traffic-menu .reset-button {
+    font-family: var(--type);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 0 12px;
+    margin: 14px 18px 10px 0px;
+    qproperty-text: "Reset";
+    qproperty-toolTip: "Reset all traffic counters";
+}
+.traffic-menu .header .title { padding: 14px 0px 10px 20px; }
+.traffic-menu .section { margin: 0px 20px; }
+.traffic-menu .alltime-section { margin-bottom: 20px; }
+.traffic-menu .speeds-section {
+    background-color: rgba(18, 20, 28, 0.13);
+    border-radius: 14px;
+    padding: 8px 0 10px;
+}
+.traffic-menu .speed-value { font-size: 24px; font-weight: 600; }
+.traffic-menu .speed-unit, .traffic-menu .speed-placeholder {
+    font-size: 12px;
+    color: var(--secondary);
+}
+.traffic-menu .speed-placeholder { padding-top: 4px; font-weight: 600; }
+.traffic-menu .download-speed-placeholder { qproperty-text: "Download"; }
+.traffic-menu .upload-speed-placeholder { qproperty-text: "Upload"; }
+.traffic-menu .speed-separator {
+    min-width: 1px;
+    max-width: 1px;
+    background-color: var(--line);
+    margin: 8px 0;
+}
+.traffic-menu .section-title {
+    padding: 12px 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.traffic-menu .session-section .section-title { qproperty-text: "This session"; }
+.traffic-menu .today-section .section-title { qproperty-text: "Today"; }
+.traffic-menu .alltime-section .section-title { qproperty-text: "All time"; }
+.traffic-menu .data-text, .traffic-menu .data-value { padding: 1px 0; }
+.traffic-menu .data-text { color: var(--secondary); }
+.traffic-menu .data-value { font-weight: 600; }
+.traffic-menu .interface-info, .traffic-menu .internet-info {
+    color: var(--secondary);
+    font-size: 12px;
+    padding-top: 8px;
+}
+
+
+/* Color picker and clipboard history */
+.quick-launch-popup .container {
+    background-color: var(--panel);
+    border-radius: 24px;
+}
+.quick-launch-popup .search {
+    padding: 13px 20px;
+    border-bottom: 1px solid var(--hover);
+}
+.quick-launch-popup .search-icon, .quick-launch-popup .search-submit-icon {
+    font-family: var(--symbols);
+    font-size: 18px;
+    min-width: 18px;
+}
+.quick-launch-popup .search-icon { padding-right: 12px; }
+.quick-launch-popup .loader-line { color: var(--ice); }
+.quick-launch-popup .search-input {
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    font-size: 16px;
+    selection-background-color: var(--line);
+    selection-color: var(--ink);
+}
+.quick-launch-popup .prefix {
+    background-color: var(--hover);
+    border-radius: 13px;
+    padding: 3px 11px;
+    margin-right: 9px;
+    font-weight: 600;
+    max-height: 26px;
+}
+.quick-launch-popup .results { padding: 8px 10px 12px; }
+.quick-launch-popup .results-list-view {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink);
+}
+.quick-launch-popup .results-list-view .description,
+.quick-launch-popup .results-list-view .separator,
+.quick-launch-popup .preview-subtitle {
+    color: var(--secondary);
+    font-size: 12px;
+}
+.quick-launch-popup .results-list-view .separator { padding: 8px 12px 4px; }
+.quick-launch-popup .results-list-view::item {
+    padding: 5px 12px;
+    border-radius: 15px;
+}
+.quick-launch-popup .results-list-view::item:hover { background-color: rgba(20, 19, 23, 0.16); }
+.quick-launch-popup .results-list-view::item:selected { background-color: rgba(20, 19, 23, 0.32); }
+.quick-launch-popup .results-empty-text { font-size: 16px; }
+.quick-launch-popup .preview { border-left: 1px solid var(--hover); }
+.quick-launch-popup .preview-text, .quick-launch-popup .preview-meta {
+    background: transparent;
+    border: none;
+    padding: 10px 12px;
+}
+.quick-launch-popup .preview-title { font-weight: 600; margin-bottom: 6px; }
+
+.quick-launch-popup QLabel, .quick-launch-popup .search-input,
+.quick-launch-popup .results-list-view, .traffic-widget .arrow,
+.clock-widget .chevron, .calendar .calendar-table {
+    text-shadow: 0px 1px 3px rgba(12, 9, 12, 0.76);
+}
