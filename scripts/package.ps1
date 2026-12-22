@@ -15,6 +15,7 @@ $files = @(
     'Install-RU.cmd', 'Install-EN.cmd', 'Restore.cmd'
     'Install.ps1', 'Restore.ps1', 'Setup.Common.ps1'
     'README.md', 'README.en.md', 'CHANGELOG.md'
+    'docs/windhawk/README.md', 'docs/windhawk/README.en.md', 'docs/windhawk/LiquidGlass2.json'
     "docs/releases/$version.md"
     'logo/LucentYASB.png', 'logo/icons/256.png'
     foreach ($language in 'ru', 'en') {

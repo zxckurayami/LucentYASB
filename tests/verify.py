@@ -85,6 +85,17 @@ def check_theme(lang, schema):
                   for key, w in widgets.items()}
 
 
+def check_windhawk_guides():
+    folder = ROOT / "docs" / "windhawk"
+    preset = (folder / "LiquidGlass2.json").read_text(encoding="utf-8").strip()
+    require(json.loads(preset).get("theme") == "LiquidGlass2", "wrong Windhawk theme")
+    for name in ("README.md", "README.en.md"):
+        guide = (folder / name).read_text(encoding="utf-8")
+        blocks = re.findall(r"```json\n(.*?)\n```", guide, re.DOTALL)
+        require(blocks == [preset], f"Windhawk settings differ in {name}")
+    print("PASS: both Windhawk guides match LiquidGlass2.json")
+
+
 def check_zip(path, files):
     with ZipFile(path) as archive:
         entries = {}
@@ -120,6 +131,7 @@ def main():
     parser.add_argument("--schema", type=Path, help="YASB 2.0.9 schema.json")
     parser.add_argument("--package", type=Path, help="LucentYASB release ZIP")
     args = parser.parse_args()
+    check_windhawk_guides()
     schema = None
     if args.schema:
         from jsonschema import Draft202012Validator

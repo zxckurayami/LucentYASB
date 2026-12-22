@@ -21,7 +21,7 @@ In this first release, all four groups, widget menus and YASB tooltips share the
 
 The bar follows the Windows taskbar as it slides in and out, including when [Windhawk](https://windhawk.net/) controls auto-hide. At sign-in, LucentYASB rechecks the taskbar position while the desktop loads. The calendar and performance indicators move to a second row when space is tight.
 
-[Release notes](docs/releases/1.0.0.md) · [Changelog](CHANGELOG.md)
+**[Style the Windows 11 taskbar with LiquidGlass2](docs/windhawk/README.en.md)** · [Release notes](docs/releases/1.0.0.md) · [Changelog](CHANGELOG.md)
 
 ## Features
 
@@ -41,9 +41,15 @@ After three seconds of fullscreen activity on the primary display, DesktopGlass 
 3. Run `Install-EN.cmd` for English or `Install-RU.cmd` for Russian. Setup backs up your current files and starts YASB. Run the other installer to switch languages.
 4. To start at sign-in, select **Enable Autostart** in the YASB tray menu. DesktopGlass starts with the theme. Press **Win + V** to turn on clipboard history if it is disabled.
 
-System windows keep the Windows theme and language. YASB supplies some Quick Launch and network labels in both versions. Windhawk is optional and the installer leaves its settings untouched.
+System windows keep the Windows theme and language. YASB supplies some Quick Launch and network labels in both versions.
 
-### Restore your previous bar
+### Windows 11 taskbar
+
+To match your Windows taskbar to LucentYASB, install **Windows 11 Taskbar Styler** in Windhawk and select **LiquidGlass2**. This step is optional. The LucentYASB installer leaves your Windhawk settings untouched.
+
+[Step-by-step Windhawk guide](docs/windhawk/README.en.md) · [Ready-to-use JSON](docs/windhawk/LiquidGlass2.json)
+
+### Restore your previous YASB bar
 
 Run `Restore.cmd` from the extracted archive. This restores the files you had before the first install, even if you switched languages. Backups are stored in `%USERPROFILE%\.config\LucentYASB\backups`.
 

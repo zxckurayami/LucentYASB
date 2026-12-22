@@ -1,0 +1,22 @@
+{
+  "theme": "LiquidGlass2",
+  "styleConstants[0]": "",
+  "controlStyles[0].target": "Taskbar.TaskbarFrame",
+  "controlStyles[0].styles[0]": "ActualWidth=>taskbarFrameWidth",
+  "controlStyles[1].target": "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel",
+  "controlStyles[1].styles[0]": "HorizontalAlignment=Left",
+  "controlStyles[1].styles[1]": "Width=200",
+  "controlStyles[1].styles[2]": "Margin={{12-(containerGridWidth-taskbarFrameWidth)/2-41}},0,0,0",
+  "controlStyles[2].target": "SystemTray.SystemTrayFrame",
+  "controlStyles[2].styles[0]": "HorizontalAlignment=Right",
+  "controlStyles[2].styles[1]": "Margin=0,0,12,0",
+  "themeResourceVariables[0]": "",
+  "clickThroughTaskbar": 0,
+  "xamlDiagnosticsHandling": "alert",
+  "controlStyles[3].target": "SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[2] > SystemTray.IconView > Grid > Grid",
+  "controlStyles[3].styles[0]": "Visibility=Visible",
+  "controlStyles[4].target": "SystemTray.OmniButton#ControlCenterButton > Grid > ContentPresenter > ItemsPresenter > StackPanel > ContentPresenter[2] > SystemTray.IconView > * > Microsoft.UI.Xaml.Controls.AnimatedVisualPlayer#LottieIcon",
+  "controlStyles[4].styles[0]": "Visibility=Visible",
+  "controlStyles[5].target": "Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton, Taskbar.AugmentedEntryPointButton#AugmentedEntryPointButton > Taskbar.TaskListButtonPanel#ExperienceToggleButtonRootPanel",
+  "controlStyles[5].styles[0]": "RenderTransform:=<TranslateTransform X=\"0\" Y=\"0\"/>"
+}
