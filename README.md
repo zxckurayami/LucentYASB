@@ -1,4 +1,4 @@
-<img width="256" height="256" alt="LucentYASB" src="logo/LucentYASB.png" />
+<img width="256" height="256" alt="LucentYASB" src="logo/icons/256.png" />
 
 # LucentYASB
 
@@ -8,7 +8,7 @@
 
 LucentYASB — тема для [YASB](https://github.com/amnweb/yasb) в стиле Liquid Glass. Четыре блока вверху основного экрана показывают время, нагрузку и скорость сети, дают доступ к файлам, буферу обмена и звуку.
 
-![Панель LucentYASB с поиском, календарём, показателями системы и управлением звуком](docs/images/ru-hero.png)
+![Панель LucentYASB с поиском, календарём, показателями системы и управлением звуком](docs/images/pearl/ru-hero.png)
 
 **[Скачать для Windows 11 x64](https://github.com/zxckurayami/LucentYASB/releases/download/v1.0.0/LucentYASB-1.0.0-windows-x64.zip)** · [SHA-256](https://github.com/zxckurayami/LucentYASB/releases/download/v1.0.0/LucentYASB-1.0.0-windows-x64.zip.sha256) · [Все версии](https://github.com/zxckurayami/LucentYASB/releases)
 
@@ -16,8 +16,8 @@ LucentYASB — тема для [YASB](https://github.com/amnweb/yasb) в сти�
 
 В первом выпуске все блоки, меню виджетов и подсказки YASB получили такую же прозрачность, размытие и тонкую обводку, как у календаря. Сквозь стекло видны обои, поэтому на разных участках экрана оттенок может отличаться.
 
-<img src="docs/images/ru-day.png" width="462" alt="Всплывающий календарь" />
-<img src="docs/images/ru-processor.png" width="368" alt="График загрузки процессора" />
+<img src="docs/images/pearl/ru-day.png" width="462" alt="Всплывающий календарь" />
+<img src="docs/images/pearl/ru-processor.png" width="368" alt="График загрузки процессора" />
 
 Панель следует за нижней панелью задач Windows, в том числе когда её скрытием управляет [Windhawk](https://windhawk.net/). При входе в систему LucentYASB повторно проверяет положение панели задач, пока загружается рабочий стол. Если места по ширине мало, календарь и показатели системы переходят на вторую строку.
 

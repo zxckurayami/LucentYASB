@@ -16,12 +16,12 @@ $files = @(
     'Install.ps1', 'Restore.ps1', 'Setup.Common.ps1'
     'README.md', 'README.en.md', 'CHANGELOG.md'
     "docs/releases/$version.md"
-    'logo/LucentYASB.png'
+    'logo/LucentYASB.png', 'logo/icons/256.png'
     foreach ($language in 'ru', 'en') {
         "themes/$language/config.yaml"
         "themes/$language/styles.css"
         foreach ($view in 'hero', 'day', 'processor') {
-            "docs/images/$language-$view.png"
+            "docs/images/pearl/$language-$view.png"
         }
     }
 )

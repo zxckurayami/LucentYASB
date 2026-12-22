@@ -1,4 +1,4 @@
-<img width="256" height="256" alt="LucentYASB" src="logo/LucentYASB.png" />
+<img width="256" height="256" alt="LucentYASB" src="logo/icons/256.png" />
 
 # LucentYASB
 
@@ -8,7 +8,7 @@
 
 LucentYASB is a Liquid Glass theme for [YASB](https://github.com/amnweb/yasb). Four groups along the top of your primary display show the time, system load and network speed, with shortcuts to files, clipboard history and audio controls.
 
-![LucentYASB with search, calendar, performance indicators and sound controls](docs/images/en-hero.png)
+![LucentYASB with search, calendar, performance indicators and sound controls](docs/images/pearl/en-hero.png)
 
 **[Download for Windows 11 x64](https://github.com/zxckurayami/LucentYASB/releases/download/v1.0.0/LucentYASB-1.0.0-windows-x64.zip)** · [SHA-256](https://github.com/zxckurayami/LucentYASB/releases/download/v1.0.0/LucentYASB-1.0.0-windows-x64.zip.sha256) · [All releases](https://github.com/zxckurayami/LucentYASB/releases)
 
@@ -16,8 +16,8 @@ LucentYASB is a Liquid Glass theme for [YASB](https://github.com/amnweb/yasb). F
 
 In this first release, all four groups, widget menus and YASB tooltips share the calendar's transparency, blur and fine outline. The wallpaper shows through, so the tint can look different across the screen.
 
-<img src="docs/images/en-day.png" width="462" alt="Calendar popup" />
-<img src="docs/images/en-processor.png" width="368" alt="CPU usage graph" />
+<img src="docs/images/pearl/en-day.png" width="462" alt="Calendar popup" />
+<img src="docs/images/pearl/en-processor.png" width="368" alt="CPU usage graph" />
 
 The bar follows the Windows taskbar as it slides in and out, including when [Windhawk](https://windhawk.net/) controls auto-hide. At sign-in, LucentYASB rechecks the taskbar position while the desktop loads. The calendar and performance indicators move to a second row when space is tight.
 
