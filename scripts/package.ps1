@@ -17,7 +17,7 @@ $files = @(
     'README.md', 'README.en.md', 'CHANGELOG.md'
     'docs/windhawk/README.md', 'docs/windhawk/README.en.md', 'docs/windhawk/LiquidGlass2.json'
     "docs/releases/$version.md"
-    'logo/LucentYASB.png', 'logo/icons/256.png'
+    'logo/LucentYASB.png', 'logo/icons/256.png', 'logo/icons/512.png'
     foreach ($language in 'ru', 'en') {
         "themes/$language/config.yaml"
         "themes/$language/styles.css"

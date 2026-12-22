@@ -1,7 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2048" height="2048" viewBox="0 0 1024 1024" role="img" aria-label="LucentYASB">
   <defs>
-    <path id="tile" d="M360 20H664C773 20 828 20 885 50C923 70 954 101 974 139C1004 196 1004 251 1004 360V664C1004 773 1004 828 974 885C954 923 923 954 885 974C828 1004 773 1004 664 1004H360C251 1004 196 1004 139 974C101 954 70 923 50 885C20 828 20 773 20 664V360C20 251 20 196 50 139C70 101 101 70 139 50C196 20 251 20 360 20Z"/>
+    <rect id="tile" x="24" y="24" width="976" height="976" rx="224"/>
     <clipPath id="frame"><use xlink:href="#tile"/></clipPath>
+    <linearGradient id="tileEdge" x1="180" y1="24" x2="840" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff" stop-opacity=".60"/>
+      <stop offset=".5" stop-color="#fff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".12"/>
+    </linearGradient>
     <linearGradient id="base" x1=".23" y1="0" x2=".77" y2="1">
       <stop stop-color="#ddd9e9"/><stop offset="1" stop-color="#b9b3cb"/>
     </linearGradient>
@@ -49,8 +54,9 @@
       <rect x="464" y="528" width="214" height="84" rx="42"/>
     </g>
   </defs>
+  <use xlink:href="#tile" fill="url(#base)"/>
+  <rect x="25.5" y="25.5" width="973" height="973" rx="222.5" fill="none" stroke="url(#tileEdge)" stroke-width="2"/>
   <g clip-path="url(#frame)">
-    <use xlink:href="#tile" fill="url(#base)"/>
     <use xlink:href="#drop" fill="#30233e" opacity=".33" transform="translate(0 26)" filter="url(#wide)"/>
     <g clip-path="url(#lens)">
       <use xlink:href="#drop" fill="url(#crystal)"/>
@@ -71,6 +77,5 @@
       <use xlink:href="#glyph" fill="white"/>
     </g>
     <use xlink:href="#drop" stroke="url(#edge)" stroke-width="9" fill="none"/>
-    <use xlink:href="#tile" stroke="white" opacity=".32" stroke-width="5" fill="none"/>
   </g>
 </svg>

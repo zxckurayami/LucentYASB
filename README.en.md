@@ -1,4 +1,4 @@
-<img width="256" height="256" alt="LucentYASB" src="logo/icons/256.png" />
+<img width="256" height="256" alt="LucentYASB" src="logo/icons/512.png" />
 
 # LucentYASB
 
